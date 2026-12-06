@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel vendedor | HogarVivo Dropi Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/panel.css">
+</head>
+<body class="panel-body">
+  <header class="panel-header">
+    <div class="container header-inner">
+      <div class="panel-header-left">
+        <a href="index.html" class="brand-wordmark">HogarVivo</a>
+        <span class="panel-subtitle">Panel vendedor</span>
+      </div>
+      <nav class="site-nav" aria-label="Navegación del panel">
+        <a href="index.html">Ver tienda</a>
+        <a href="GUIA-INICIO-CERO-PESOS.md" target="_blank" rel="noopener noreferrer">Guía $0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container panel-main">
+    <div class="segmented-control panel-tabs" role="radiogroup" aria-label="Herramientas del vendedor" id="panel-tabs">
+      <div class="segmented-option">
+        <input type="radio" name="panelTab" id="tab-calc" value="calc" checked>
+        <label for="tab-calc">Calculadora Dropi</label>
+      </div>
+      <div class="segmented-option">
+        <input type="radio" name="panelTab" id="tab-orders" value="orders">
+        <label for="tab-orders">Pedidos y WhatsApp</label>
+      </div>
+      <div class="segmented-option">
+        <input type="radio" name="panelTab" id="tab-scripts" value="scripts">
+        <label for="tab-scripts">Guiones TikTok y Marketplace</label>
+      </div>
+      <div class="segmented-option">
+        <input type="radio" name="panelTab" id="tab-filter" value="filter">
+        <label for="tab-filter">Filtro Producto Ganador</label>
+      </div>
+    </div>
+
+    <!-- Tab 1: Calculadora Dropi -->
+    <section class="tab-panel is-active" id="section-calc">
+      <div class="panel-grid-2">
+        <div class="panel-surface">
+          <h1 class="panel-h2">Calculadora de rentabilidad Dropi Colombia</h1>
+          <p class="panel-intro">Simula tu ganancia neta real descontando costo del proveedor, flete nacional y devoluciones promedio.</p>
+
+          <form class="calc-form" id="calc-form">
+            <div class="field">
+              <label for="calc-preset">Cargar producto del catálogo</label>
+              <select id="calc-preset">
+                <option value="">Personalizado</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="calc-price">Precio de venta al público (COP)</label>
+                <input type="number" id="calc-price" min="1000" step="100" value="89900">
+              </div>
+              <div class="field">
+                <label for="calc-cost">Costo proveedor en Dropi (COP)</label>
+                <input type="number" id="calc-cost" min="0" step="100" value="33900">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="calc-freight">Flete promedio Dropi (COP)</label>
+                <input type="number" id="calc-freight" min="0" step="100" value="16500">
+              </div>
+              <div class="field">
+                <label for="calc-return-rate">Tasa de devolución estimada (%)</label>
+                <input type="number" id="calc-return-rate" min="0" max="80" step="1" value="15">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="calc-ads">Gasto en publicidad por venta (COP, 0 si es orgánico)</label>
+              <input type="number" id="calc-ads" min="0" step="500" value="0">
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-surface-tint">
+          <h2 class="panel-h2">Resultado estimado por pedido</h2>
+          <p class="panel-intro">Calcula el flete de ida y vuelta (1.8x el flete base) para cada pedido devuelto.</p>
+
+          <div class="calc-metrics">
+            <div class="metric-cell">
+              <span class="metric-label">Ganancia si entrega</span>
+              <span class="metric-value tabular" id="res-delivered">$ 0</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Ganancia neta real promedio</span>
+              <span class="metric-value tabular" id="res-net">$ 0</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Margen neto promedio</span>
+              <span class="metric-value tabular" id="res-margin">0%</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Precio mínimo para ganar $25.000</span>
+              <span class="metric-value tabular" id="res-min-price">$ 0</span>
+            </div>
+          </div>
+
+          <div class="calc-verdict" id="calc-verdict">
+            <strong>Diagnóstico</strong>
+            <span id="calc-verdict-text">Ajusta los valores para evaluar el margen.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Pedidos y WhatsApp -->
+    <section class="tab-panel" id="section-orders">
+      <div class="orders-toolbar">
+        <div>
+          <h2 class="panel-h2">Pedidos recibidos en este navegador</h2>
+          <p class="panel-intro">Confirma siempre por WhatsApp antes de montar la guía en Dropi para evitar devoluciones.</p>
+        </div>
+        <div class="orders-actions">
+          <button type="button" class="btn-secondary" id="toggle-manual-btn">Registrar pedido manual</button>
+          <button type="button" class="btn-primary" id="export-csv-btn">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="panel-surface manual-order-box hidden" id="manual-order-box">
+        <h3 class="panel-h2">Nuevo pedido desde Marketplace o TikTok</h3>
+        <form id="manual-order-form" class="calc-form">
+          <div class="manual-grid">
+            <div class="field">
+              <label for="m-product">Producto</label>
+              <select id="m-product"></select>
+            </div>
+            <div class="field">
+              <label for="m-qty">Cantidad</label>
+              <select id="m-qty">
+                <option value="1">1 unidad</option>
+                <option value="2">Pack x2</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-name">Nombre cliente</label>
+              <input type="text" id="m-name" required placeholder="Nombre completo">
+            </div>
+            <div class="field">
+              <label for="m-phone">Celular (10 dígitos)</label>
+              <input type="tel" id="m-phone" required placeholder="3001234567">
+            </div>
+            <div class="field">
+              <label for="m-dept">Departamento</label>
+              <select id="m-dept" required></select>
+            </div>
+            <div class="field">
+              <label for="m-city">Ciudad</label>
+              <input type="text" id="m-city" required placeholder="Ciudad">
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-address">Dirección exacta y referencia</label>
+            <input type="text" id="m-address" required placeholder="Dirección, barrio y referencia">
+          </div>
+          <div class="orders-actions">
+            <button type="submit" class="btn-primary">Guardar pedido</button>
+            <button type="button" class="btn-secondary" id="cancel-manual-btn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrap" id="orders-table-wrap"></div>
+
+      <div class="templates-grid">
+        <div class="panel-surface">
+          <h3 class="step-title">1. Confirmación antes de despachar</h3>
+          <pre class="script-pre" id="tpl-confirm">Hola [Nombre], te escribimos de HogarVivo. Recibimos tu pedido de [Producto] por valor de $[Total] pago contraentrega para enviar a [Ciudad], [Dirección]. ¿Nos confirmas si los datos son correctos y que habrá alguien para recibir en los próximos 2 a 5 días hábiles?</pre>
+          <button type="button" class="btn-compact js-copy-target" data-target="tpl-confirm">Copiar mensaje</button>
+        </div>
+        <div class="panel-surface">
+          <h3 class="step-title">2. Envío de guía despachada</h3>
+          <pre class="script-pre" id="tpl-guide">Hola [Nombre], tu pedido de HogarVivo ya salió a ruta. Transportadora: [Transportadora]. Número de guía: [Guía]. Valor exacto a tener en efectivo al recibir: $[Total]. ¡Gracias por tu compra!</pre>
+          <button type="button" class="btn-compact js-copy-target" data-target="tpl-guide">Copiar mensaje</button>
+        </div>
+        <div class="panel-surface">
+          <h3 class="step-title">3. Novedad de entrega</h3>
+          <pre class="script-pre" id="tpl-issue">Hola [Nombre], la transportadora intentó entregar tu pedido [Producto] en [Dirección] pero presentó novedad. Por favor confírmanos un horario o indicación adicional para reprogramar la entrega sin costo antes de que retorne.</pre>
+          <button type="button" class="btn-compact js-copy-target" data-target="tpl-issue">Copiar mensaje</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Guiones TikTok y Marketplace -->
+    <section class="tab-panel" id="section-scripts">
+      <div class="orders-toolbar">
+        <div>
+          <h2 class="panel-h2">Plantillas listas para publicar gratis</h2>
+          <p class="panel-intro">Copia y publica hoy en Facebook Marketplace y graba videos cortos de 25 segundos para TikTok o Reels.</p>
+        </div>
+        <div class="field">
+          <label for="script-product-select">Selecciona producto</label>
+          <select id="script-product-select"></select>
+        </div>
+      </div>
+
+      <div class="panel-grid-2">
+        <div class="panel-surface">
+          <h3 class="panel-h2">Facebook Marketplace</h3>
+          <div class="field">
+            <label for="mp-title">Título sugerido</label>
+            <input type="text" id="mp-title" readonly>
+          </div>
+          <pre class="script-pre" id="mp-desc"></pre>
+          <button type="button" class="btn-secondary" id="copy-mp-btn">Copiar anuncio completo</button>
+        </div>
+
+        <div class="panel-surface">
+          <h3 class="panel-h2">Guion TikTok y Reels (25 segundos)</h3>
+          <pre class="script-pre" id="tt-script"></pre>
+          <p class="panel-intro" id="dropi-note-text"></p>
+          <button type="button" class="btn-secondary" id="copy-tt-btn">Copiar guion de video</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Filtro Producto Ganador -->
+    <section class="tab-panel" id="section-filter">
+      <div class="panel-surface">
+        <h2 class="panel-h2">Filtro obligatorio antes de publicar un producto de Dropi</h2>
+        <p class="panel-intro">Marca los 7 requisitos para evitar productos quemados, márgenes insuficientes o devoluciones altas.</p>
+        <div class="checklist-list" id="winner-checklist"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="assets/js/panel.js"></script>
+</body>
+</html>

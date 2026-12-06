@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HogarVivo | Soluciones prácticas para tu hogar en Colombia</title>
+  <meta name="description" content="Compra productos prácticos para cocina, limpieza y exterior con envío gratis contraentrega en toda Colombia. Pagas en efectivo al recibir.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-wordmark">HogarVivo</a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-comprar">Envío</a>
+        <a href="#garantia">Garantía</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-media">
+        <img src="assets/images/hero-home.jpg" alt="Cocina moderna luminosa y organizada en Colombia">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">Soluciones prácticas para tu hogar, pagas al recibir</h1>
+        <p class="hero-subtitle">Envío contraentrega a toda Colombia en 2 a 5 días hábiles. Sin tarjeta ni pagos anticipados.</p>
+        <a href="#catalogo" class="btn-primary">Ver productos</a>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Catálogo disponible</h2>
+            <p class="section-lead">Todos los precios incluyen envío nacional. Confirma tu pedido y paga únicamente cuando el mensajero entregue en tu puerta.</p>
+          </div>
+          <div class="segmented-control" role="radiogroup" aria-label="Filtrar por categoría" id="category-filter">
+            <div class="segmented-option">
+              <input type="radio" name="category" id="cat-todos" value="Todos" checked>
+              <label for="cat-todos">Todos</label>
+            </div>
+            <div class="segmented-option">
+              <input type="radio" name="category" id="cat-cocina" value="Cocina">
+              <label for="cat-cocina">Cocina</label>
+            </div>
+            <div class="segmented-option">
+              <input type="radio" name="category" id="cat-limpieza" value="Limpieza">
+              <label for="cat-limpieza">Limpieza</label>
+            </div>
+            <div class="segmented-option">
+              <input type="radio" name="category" id="cat-exterior" value="Exterior">
+              <label for="cat-exterior">Exterior</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="como-comprar">
+      <div class="container">
+        <h2 class="section-title">Cómo funciona el pago contraentrega</h2>
+        <p class="section-lead">Proceso claro en tres pasos, sin transferencias previas ni registros complicados.</p>
+        <div class="steps-grid">
+          <div class="step-block">
+            <span class="step-num tabular">1</span>
+            <h3 class="step-title">Elige tu producto y llena tus datos</h3>
+            <p class="step-text">Selecciona 1 unidad o pack x2, escribe tu dirección exacta y envía la solicitud.</p>
+          </div>
+          <div class="step-block">
+            <span class="step-num tabular">2</span>
+            <h3 class="step-title">Confirmamos por WhatsApp antes de despachar</h3>
+            <p class="step-text">Validamos tu dirección y el valor total contigo para evitar errores de entrega.</p>
+          </div>
+          <div class="step-block">
+            <span class="step-num tabular">3</span>
+            <h3 class="step-title">Recibes en tu casa y pagas en efectivo</h3>
+            <p class="step-text">Despachamos con transportadoras nacionales y cancelas el pedido al recibirlo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="garantia">
+      <div class="container">
+        <h2 class="section-title">Garantía y preguntas frecuentes</h2>
+        <p class="section-lead">Información directa sobre envíos, cobertura y respaldo de tu compra en Colombia.</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿De verdad no tengo que pagar nada por adelantado?</summary>
+            <div class="faq-body">
+              <p>Correcto. El pago es 100% contraentrega. Pagas en efectivo directamente al mensajero cuando el paquete llega a tu dirección.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto tarda el envío en llegar a mi ciudad?</summary>
+            <div class="faq-body">
+              <p>En ciudades principales como Bogotá, Medellín, Cali, Barranquilla o Bucaramanga tarda entre 2 y 3 días hábiles. En otros municipios entre 3 y 5 días hábiles.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué pasa si el producto llega con algún defecto?</summary>
+            <div class="faq-body">
+              <p>Tienes 30 días de garantía por defectos de fábrica. Escríbenos a nuestro WhatsApp con foto o video del producto y gestionamos el cambio o solución.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo sé que mi pedido ya fue despachado?</summary>
+            <div class="faq-body">
+              <p>Una vez confirmes tus datos por WhatsApp, despachamos el pedido y te enviamos el número de guía para hacer seguimiento en línea.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand-wordmark">HogarVivo</a>
+        <p>Artículos útiles para cocina, limpieza y exterior con envío contraentrega en los 32 departamentos de Colombia.</p>
+      </div>
+      <div class="footer-links">
+        <a id="footer-wa-link" href="https://wa.me/573152587012" target="_blank" rel="noopener noreferrer">WhatsApp: +57 315 258 7012</a>
+        <a href="#catalogo">Ver catálogo</a>
+        <a href="panel.html">Panel vendedor</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cajón de pedido contraentrega -->
+  <div class="drawer-backdrop" id="order-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Pedir contraentrega</h2>
+        <button type="button" class="icon-close" id="drawer-close" aria-label="Cerrar formulario">&times;</button>
+      </div>
+
+      <div class="drawer-product-summary">
+        <img id="drawer-prod-img" src="assets/images/prod-cepillo.jpg" alt="Producto seleccionado">
+        <div>
+          <h3 id="drawer-prod-name"></h3>
+          <p id="drawer-prod-shipping">Envío gratis contraentrega en Colombia</p>
+        </div>
+      </div>
+
+      <form class="order-form" id="order-form" novalidate>
+        <div class="pack-selector" role="radiogroup" aria-label="Cantidad">
+          <div class="pack-option">
+            <input type="radio" name="pack" id="pack-1" value="1" checked>
+            <label for="pack-1">
+              <strong>1 unidad</strong>
+              <span class="tabular" id="pack-1-price"></span>
+            </label>
+          </div>
+          <div class="pack-option">
+            <input type="radio" name="pack" id="pack-2" value="2">
+            <label for="pack-2">
+              <strong>Pack x2 (Ahorro)</strong>
+              <span class="tabular" id="pack-2-price"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customer-name">Nombre completo</label>
+          <input type="text" id="customer-name" name="customerName" placeholder="Ej. Laura Gómez" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="customer-phone">Celular o WhatsApp (10 dígitos)</label>
+          <input type="tel" id="customer-phone" name="phone" placeholder="Ej. 3001234567" required autocomplete="tel">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="customer-dept">Departamento</label>
+            <select id="customer-dept" name="department" required></select>
+          </div>
+          <div class="field">
+            <label for="customer-city">Ciudad o municipio</label>
+            <input type="text" id="customer-city" name="city" placeholder="Ej. Medellín" required autocomplete="address-level2">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customer-address">Dirección exacta y barrio</label>
+          <input type="text" id="customer-address" name="address" placeholder="Ej. Calle 45 # 12-30 Apto 402, Barrio Laureles" required autocomplete="street-address">
+        </div>
+
+        <div class="field">
+          <label for="customer-ref">Referencia de entrega (opcional)</label>
+          <input type="text" id="customer-ref" name="reference" placeholder="Ej. Portería torre 2 o frente al parque">
+        </div>
+
+        <div class="form-error hidden" id="form-error" role="alert"></div>
+
+        <div class="order-total-bar">
+          <span>Total a pagar al recibir</span>
+          <strong class="tabular" id="order-total">$ 0</strong>
+        </div>
+
+        <button type="submit" class="btn-primary">Confirmar pedido por WhatsApp</button>
+      </form>
+
+      <div class="confirm-box hidden" id="confirm-box">
+        <h3 id="confirm-heading">Pedido registrado</h3>
+        <p class="confirm-summary tabular" id="confirm-summary"></p>
+        <div class="confirm-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="confirm-wa-btn">Abrir WhatsApp ahora</a>
+          <button type="button" class="btn-secondary" id="confirm-copy-btn">Copiar resumen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="assets/js/store.js"></script>
+</body>
+</html>
